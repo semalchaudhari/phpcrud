@@ -3,6 +3,7 @@
 // require_once '../dbconn.php';
 
 // Security check: Ensure the user is actually logged in
+
 if (!isset($_SESSION['name'])) {
     echo "<div style='color: red; padding: 20px;'>Error: Unauthorized Access.</div>";
     exit();
@@ -28,6 +29,10 @@ if ($result->num_rows > 0) {
 }
 $stmt->close();
 ?>
+
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
 
 <style>
     .profile-container {
@@ -74,6 +79,27 @@ $stmt->close();
         gap: 20px;
     }
 
+    .action-buttons {
+        display: flex;
+        gap: 10px;
+        margin-left: auto;
+        flex-direction: column;
+        
+    }
+
+    .action-buttons a {
+        text-decoration: none;
+        padding: 8px 14px;
+        border-radius: 5px;
+        color: black;
+        font-size: 14px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-direction: row;
+    }
+
+
     /* Individual Info Boxes */
     .info-box {
         background: #f8f9fa;
@@ -119,6 +145,14 @@ $stmt->close();
             <h2><?php echo htmlspecialchars($userName); ?></h2>
             <p>UID: <?php echo $_SESSION['id']; ?></p>
             <p>Personal Account Overview</p>
+        </div>
+        <div class="action-buttons" style="margin-left: auto; display: flex; gap: 10px;">
+            <a href="dashboard.php?page=update" class="btn btn-primary" style="margin-right: 10px;">
+                <i class="fa-solid fa-user-pen"  title="Edit your profile"></i> 
+            </a>
+            <a href="dashboard.php?page=delete" class="btn btn-danger">
+                <i class="fa-solid fa-trash-can" title="Delete your account"></i> 
+            </a>
         </div>
     </div>
 

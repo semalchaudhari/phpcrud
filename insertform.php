@@ -123,6 +123,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Registration Form</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <style>
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -151,6 +152,45 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             margin-top: 0;
             margin-bottom: 20px;
         }
+
+
+        .password-wrapper {
+            position: relative;
+        }
+
+        .password-wrapper input {
+            width: 100%;
+            padding: 10px;
+            padding-right: 45px;
+            /* Space for eye icon */
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-family: inherit;
+            font-size: 14px;
+        }
+
+        .password-wrapper input:focus {
+            border-color: #007bff;
+            outline: none;
+            box-shadow: 0 0 4px rgba(0, 123, 255, 0.2);
+        }
+
+        #togglePassword {
+            position: absolute;
+            top: 50%;
+            right: 15px;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #666;
+            font-size: 16px;
+            transition: color 0.2s;
+        }
+
+        #togglePassword:hover {
+            color: #007bff;
+        }
+
 
         /* Error Box Styling */
         .error-box {
@@ -277,7 +317,10 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
             <div class="form-group">
                 <label for="password">Password</label>
-                <input type="password" id="password" name="password" placeholder="Enter your password" value="<?php echo htmlspecialchars($password); ?>">
+                <div class="password-wrapper">
+                    <input type="password" id="password" name="password" placeholder="Enter your password" value="<?php echo htmlspecialchars($password); ?>">
+                    <i class="fa-solid fa-eye-slash" id="togglePassword"></i>
+                </div>
             </div>
 
             <div class="form-group">
@@ -326,9 +369,29 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             </div>
 
             <input type="submit" value="Submit">
-            <a href="./loginform.php">already have an account?register</a>
+            <a href="./loginform.php">already have an account?login </a>
         </form>
     </div>
+     <script>
+        const passwordInput = document.getElementById("password");
+        const togglePassword = document.getElementById("togglePassword");
+
+        togglePassword.addEventListener("click", function() {
+
+            if (passwordInput.type === "password") {
+                passwordInput.type = "text";
+
+                togglePassword.classList.remove("fa-eye-slash");
+                togglePassword.classList.add("fa-eye");
+            } else {
+                passwordInput.type = "password";
+
+                togglePassword.classList.remove("fa-eye");
+                togglePassword.classList.add("fa-eye-slash");
+            }
+
+        });
+    </script>
 </body>
 
 </html>

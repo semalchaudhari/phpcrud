@@ -1,6 +1,7 @@
 
 <?php
-// Check if there is an error in the URL and display it in red
+
+
 if (isset($_GET['error'])) {
     echo '<div style="background-color: #fee2e2; color: #b91c1c; padding: 10px; border-radius: 4px; margin-bottom: 15px;">' 
          . htmlspecialchars($_GET['error']) . 

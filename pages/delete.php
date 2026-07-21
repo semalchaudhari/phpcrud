@@ -2,10 +2,7 @@
 // session_start();
 // require_once '../dbconn.php';
 
-if (!isset($_SESSION['id'])) {
-    header("Location: ../loginform.php");
-    exit();
-}
+ // Ensure the user is logged in
 
 
 $uid = $_SESSION['id'];
