@@ -255,7 +255,7 @@ $page = $_GET['page'] ?? 'home';
         <header class="top-navbar">
             <div class="user-profile">
                 <span>Welcome, <?php echo htmlspecialchars($_SESSION['name']); ?></span>
-                <img src="upload/<?php echo htmlspecialchars($_SESSION['image']); ?>" alt="Profile">
+                <img id="profilepic" src="upload/<?php echo htmlspecialchars($_SESSION['image']); ?>" alt="Profile">
 
                 <a href="logout.php" class="logout-btn">Logout</a>
             </div>
@@ -292,6 +292,14 @@ $page = $_GET['page'] ?? 'home';
 
         </main>
     </div>
+<script>
+    // Handle profile picture error
+    const profilePic = document.getElementById("profilepic");
+    profilePic.addEventListener("click", function () {
+        window.location.href = "dashboard.php?page=home";
+    })
+
+</script>
 
 </body>
 
