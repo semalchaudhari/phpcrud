@@ -144,7 +144,6 @@ $stmt->close();
         <div>
             <h2><?php echo htmlspecialchars($userName); ?></h2>
             <p>UID: <?php echo $_SESSION['id']; ?></p>
-            <p>Personal Account Overview</p>
         </div>
         <div class="action-buttons" style="margin-left: auto; display: flex; gap: 10px;">
             <a href="dashboard.php?page=update" class="btn btn-primary" style="margin-right: 10px;">
